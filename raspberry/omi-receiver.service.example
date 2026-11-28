@@ -1,0 +1,14 @@
+[Unit]
+Description=Omi webhook receiver
+After=network-online.target
+
+[Service]
+User=omi
+WorkingDirectory=/opt/omi-server/raspberry
+EnvironmentFile=/etc/omi-server.env
+# --no-access-log: the URL path contains the secret.
+ExecStart=/opt/omi-server/raspberry/.venv/bin/uvicorn receiver.main:app --host 127.0.0.1 --port 8787 --no-access-log
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
