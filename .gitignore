@@ -15,3 +15,6 @@ aws/terraform/.build/
 *.tfvars
 !*.tfvars.example
 tfplan
+
+# Omi account export (personal data, kept only locally and in the private backup)
+omi-export*.json
