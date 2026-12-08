@@ -23,7 +23,7 @@ Both accept the same four webhooks on the same URL shape (`/hook/<secret>/<kind>
 |---|---|
 | Memory Creation Webhook | `https://<host>/hook/<secret>/memory` |
 | Real-Time Transcript Webhook | `https://<host>/hook/<secret>/transcript` |
-| Audio Bytes Webhook | `https://<host>/hook/<secret>/audio,60` (`,60` = every 60 s) |
+| Audio Bytes Webhook | `https://<host>/hook/<secret>/audio,60` (`,60` = Omi buffers 60 s, then sends the audio as a burst of 1-second chunks) |
 | Day Summary Webhook | `https://<host>/hook/<secret>/day-summary` |
 
 Webhooks are sent by Omi's backend, not by the phone, so a tailnet-only address cannot work: the backend refuses private hosts. Both options therefore use a public HTTPS URL. Omi does not sign webhooks for self-registered integrations, so the secret in the path is the only credential. Wrong secret, wrong route and wrong method all return 404.
